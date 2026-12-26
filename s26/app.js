@@ -9,10 +9,10 @@ function student(el, db, preset) {
   const Q = id => S.phase === "form" ? S.form[id] : S.q;
   function joinForm(msg) {
     const c = (location.hash.match(/^#join-(\d+)/) || [])[1] || "";
-    el.innerHTML = `<form class="stackv"><h1>Join your class</h1>${msg ? `<p role="alert"><b>${esc(msg)}</b></p>` : ""}
+    el.innerHTML = phone("", "<h1>Join your class</h1>", `<form class="stackv">${msg ? `<p role="alert"><b>${esc(msg)}</b></p>` : ""}
       <label for="j-code">Session code<input id="j-code" inputmode="numeric" autocomplete="off" maxlength="5" required value="${esc(c)}"></label>
       <label for="j-id">Class ID<input id="j-id" autocomplete="off" autocapitalize="characters" maxlength="40" required value="${esc(store.get("id") || "")}"><small>${esc(CFG.idHint || "Enter the class ID your instructor gave you.")}</small></label>
-      <button class="go">Join</button></form>`;
+      <button class="go">Join</button>${preset ? "" : '<p style="text-align:center"><a href="#teach" class="soft">Instructor sign-in</a></p>'}</form>`);
     $("form", el).onsubmit = async e => {
       e.preventDefault(); const b = $("button", el); b.disabled = true;
       try { await join($("#j-code", el).value.trim(), $("#j-id", el).value.trim()); } catch (x) { joinForm(/permission|network|firebase/i.test(x.message || "") ? "Could not join. Check your connection and try again." : x.message || "Could not join. Try again."); }
@@ -33,6 +33,8 @@ function student(el, db, preset) {
     leave(); code = c; myId = id; store.set("id", id); if (!preset) history.replaceState(null, "", "#join-" + c);
     offs.push(db.on("sessions/" + c, v => { S = v; draw(); }));
   }
+  const phone = (right, top, sheet) => `<div class="ph"><div class="sky hd"><div class="row" style="justify-content:space-between">${brandRow(24)}${right}</div><div>${top}</div></div><div class="sheet stackv">${sheet}</div></div>`;
+  const calm = (top, last) => `<div class="ph sky">${brandRow(24)}<div class="mid">${top}</div><p class="last">${last}</p></div>`;
   const say = m => { const s = $("[data-saved]", el); if (s) s.textContent = m; };
   function send(id) {
     const c = code, v = enc(Q(id), draft[id]); if (v === undefined) { toast(is(Q(id), "num") ? "Enter a number." : "Enter an answer first."); return; }
@@ -53,10 +55,10 @@ function student(el, db, preset) {
     await Promise.all(ids.map(async id => { const x = await db.get(`answers/${c}/${id}/${uid}`).catch(() => null); if (x) { saved[id] = x.v; draft[id] ??= dec(S.form[id], x.v); } }));
     if (c !== code || !S || S.phase !== "form") return;
     const any = Object.keys(saved).length;
-    el.innerHTML = `<div class="stackv" style="gap:26px"><h1>${esc(S.title)}</h1>${ids.map((id, i) => `<section class="qed"><span class="soft">Question ${i + 1} of ${ids.length}</span>${title(S.form[id])}<div class="stackv" data-f="${id}">${field(S.form[id], draft[id])}</div></section>`).join("")}<button class="go" data-all>${any ? "Submit again" : "Submit"}</button><p data-saved role="status">${any ? `Submitted ${any} of ${ids.length} answers.` : ""}</p></div>`;
+    el.innerHTML = phone("", `<h1 class="${fit(S.title)}">${esc(S.title)}</h1>`, `${ids.map((id, i) => `<section class="qed"><span class="soft">Question ${i + 1} of ${ids.length}</span>${title(S.form[id])}<div class="stackv" data-f="${id}">${field(S.form[id], draft[id])}</div></section>`).join("")}<button class="go" data-all>${any ? "Submit again" : "Submit"}</button><p data-saved role="status">${any ? `Submitted ${any} of ${ids.length} answers.` : ""}</p>`);
   }
   function draw() {
-    if (!S) { el.innerHTML = "<p>This session was removed.</p>"; return; }
+    if (!S) { el.innerHTML = calm("<h1>Session closed</h1><p>This session was removed.</p>", ""); return; }
     if (S.next && S.phase === "ended") { const n = S.next, id = myId; if (shown === "next" + n) return; shown = "next" + n; join(n, id).catch(() => { leave(); if (!preset) { history.replaceState(null, "", "#join-" + n); joinForm("The next activity has started. Join again."); } }); return; }
     const p = S.phase, id = S.qid;
     if (id && watching !== id && p !== "form") {
@@ -67,19 +69,19 @@ function student(el, db, preset) {
     if (key === shown) return; const was = shown; shown = key;
     const q = S.q, mine = q ? saved[id] : null;
     if (p === "form") { if (!was.startsWith("form")) drawForm(); return; }
-    if (p === "lobby") el.innerHTML = `<div class="stackv"><h1>You’re in</h1><p>${esc(S.title)}</p><p>Keep this page open. The first question will appear here.</p></div>`;
+    if (p === "lobby") el.innerHTML = calm(`<h1>You’re in</h1><p><i>${esc(S.title)}</i></p>`, "Keep this page open. The first question will appear here.");
     else if (p === "ended") {
       const all = Object.values({ ...recall(), ...scores }), good = all.filter(Boolean).length;
-      el.innerHTML = `<div class="stackv"><h1>${S.form ? "Thank you" : "Quiz finished"}</h1>${all.length ? `<p class="big">You got ${good} of ${all.length} right.</p><p class="soft">This counts the scored questions you answered on this device.</p>` : S.form ? "<p>This exit ticket is closed.</p>" : "<p>Thanks for taking part.</p>"}<p>Keep this page open. If your instructor starts another activity today, it will appear here.</p></div>`;
+      el.innerHTML = calm(`<h1>${S.form ? "Thank you" : "Quiz finished"}</h1>${all.length ? `<p>You got ${good} of ${all.length} right.</p>` : S.form ? "<p>This exit ticket is closed.</p>" : "<p>Thanks for taking part.</p>"}`, `${all.length ? "Your score counts the questions you answered on this device. " : ""}Keep this page open. If your instructor starts another activity today, it will appear here.`);
     } else {
-      const head = `<div class="row" style="justify-content:space-between"><span class="soft">Question ${S.n} of ${S.total}</span>${p === "open" && S.endsAt ? `<span class="clock" data-ends="${S.endsAt}"></span>` : ""}</div>`;
+      const clock = p === "open" && S.endsAt ? `<span class="clock" data-ends="${S.endsAt}"></span>` : "", top = `<p class="soft">Question ${S.n} of ${S.total}</p><h1 class="${fit(q.prompt)}">${md(q.prompt)}</h1>`;
       if (p === "open") {
         if (was.startsWith("open|" + id + "|")) { const t = $("[data-ends]", el); if (t && S.endsAt) { t.dataset.ends = S.endsAt; return; } }
-        el.innerHTML = `<div class="stackv">${head}${title(q)}<div class="stackv" data-f="${id}">${field(q, draft[id], true)}</div><p data-saved role="status" class="soft">${mine != null ? SAVED : ""}</p></div>`;
+        el.innerHTML = phone(clock, top, `<div class="stackv" data-f="${id}">${field(q, draft[id], true)}</div><p data-saved role="status" class="soft">${mine != null ? SAVED : ""}</p>`);
       } else {
         const full = { ...q, ...(S.key || {}) }, sc = p === "revealed" && scorable(full), ok = sc ? right(full, mine) : null;
         if (ok != null) { scores[id] = ok; store.set("score-" + code, JSON.stringify({ ...recall(), ...scores })); }
-        el.innerHTML = `<div class="stackv">${head}${p === "closed" ? '<p class="verdict">Question closed</p>' : sc ? `<p class="verdict">${ok == null ? "No answer saved" : ok ? "Correct" : "Not quite"}</p>` : ""}${mine != null ? `<p class="soft">Your answer: ${esc(sayValue(q, mine))}</p>` : sc ? "" : '<p class="soft">No answer saved.</p>'}${show(q, { mine: dec(q, mine), counts: p === "closed" ? null : S.counts, key: p === "revealed" ? S.key : null })}</div>`;
+        el.innerHTML = phone(clock, top, `${p === "closed" ? '<p class="verdict">Question closed</p>' : sc ? `<p class="verdict">${ok == null ? "No answer saved" : ok ? "Correct" : "Not quite"}</p>` : ""}${mine != null ? `<p class="soft">Your answer: ${esc(sayValue(q, mine))}</p>` : sc ? "" : '<p class="soft">No answer saved.</p>'}${show(q, { mine: dec(q, mine), counts: p === "closed" ? null : S.counts, key: p === "revealed" ? S.key : null, bare: true })}`);
       }
     }
   }
@@ -141,17 +143,17 @@ function check(set) {
 function teacher(el, db, hooks = {}) {
   const T = hooks.state || { view: "home" }; let offs = [], S, priv, players = {}, answers = {}, claims = {}, closing = false;
   const clear = () => { offs.forEach(f => f()); offs = []; };
-  const go = v => { Object.assign(T, v); clear(); ({ home, edit, live, results, list, grades })[T.view](); };
+  const go = v => { Object.assign(T, v); clear(); document.body.classList.toggle("bare", !DEMO && T.view === "live"); scrollTo(0, 0); ({ home, edit, live, results, list, grades })[T.view](); };
   const dayName = t => new Date(t).toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
   function home() {
     let sets, idx, drew = false;
     const draw = () => {
       if (sets === undefined || idx === undefined) return; drew = true;
       const days = {}; Object.entries(idx || {}).sort((a, b) => b[1].created - a[1].created).forEach(([c, s]) => (days[dayName(s.created)] ??= []).push([c, s]));
-      el.innerHTML = `<div class="stackv" style="gap:32px"><div class="row" style="justify-content:space-between"><h1>Your activities</h1><div class="row"><button data-act="list">Class list</button><button data-act="grades">Gradebook</button>${DEMO ? "" : '<button class="quiet" data-act="out">Sign out</button>'}</div></div>
+      el.innerHTML = `<div class="stackv" style="gap:32px"><div class="sky band"><div><h1>Your activities</h1><p>${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</p></div><div class="row"><button data-act="list">Class list</button><button data-act="grades">Gradebook</button>${DEMO ? "" : '<button class="quiet" data-act="out">Sign out</button>'}</div></div>
       <div>${Object.entries(sets || {}).map(([id, s]) => `<div class="set"><div><h2>${esc(s.title)}</h2><span class="soft">${s.kind === "ticket" ? "Exit ticket" : "Live quiz"} · ${(s.qs || []).length} questions</span></div><div class="row"><button class="go" data-act="start" data-id="${esc(id)}">Start in class</button><button data-act="edit" data-id="${esc(id)}">Edit</button><button data-act="clone" data-id="${esc(id)}">Copy</button></div></div>`).join("") || "<p>Nothing here yet.</p>"}
       <div class="row" style="margin-top:16px"><button data-act="new">New quiz</button><button data-act="newticket">New exit ticket</button>${!sets && window.STARTER_QUIZZES ? '<button data-act="starter">Add the starter activities</button>' : ""}</div></div>
-      ${Object.keys(days).length ? `<div><h1>Responses by class</h1>${Object.entries(days).map(([d, L]) => `<section style="margin-top:20px"><h2>${esc(d)}</h2>${L.map(([c, s]) => `<div class="set"><div><b>${esc(s.title)}</b><br><span class="soft">${s.kind === "ticket" ? "Exit ticket" : "Live quiz"}, ${new Date(s.created).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span></div><div class="row"><button data-act="results" data-id="${esc(c)}">View responses</button><button class="quiet" data-act="resume" data-id="${esc(c)}">Reopen screen</button></div></div>`).join("")}</section>`).join("")}</div>` : ""}</div>`;
+      ${Object.keys(days).length ? `<div><h1 style="font-size:38px">Responses by class</h1>${Object.entries(days).map(([d, L]) => `<section style="margin-top:20px"><h2>${esc(d)}</h2>${L.map(([c, s]) => `<div class="set"><div><b>${esc(s.title)}</b><br><span class="soft">${s.kind === "ticket" ? "Exit ticket" : "Live quiz"}, ${new Date(s.created).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span></div><div class="row"><button data-act="results" data-id="${esc(c)}">View responses</button><button class="quiet" data-act="resume" data-id="${esc(c)}">Reopen screen</button></div></div>`).join("")}</section>`).join("")}</div>` : ""}</div>`;
       T.sets = sets; T.idx = idx;
     };
     if (!drew) el.innerHTML = "<p>Loading…</p>";
@@ -285,14 +287,15 @@ function teacher(el, db, hooks = {}) {
       if (k !== shape) {
         shape = k; const url = location.origin + location.pathname + "#join-" + T.code, [label] = steps[p]();
         let qr = ""; if (!DEMO && window.qrcode) { const g = qrcode(0, "M"); g.addData(url); g.make(); qr = `<div class="qr">${g.createSvgTag({ cellSize: 4, margin: 8, scalable: true })}</div>`; }
-        const body = p === "lobby" ? `<h1>${esc(S.title)}</h1><p class="big">${DEMO ? "Students scan a QR code or type the session code to join." : `Go to <span class="mono" style="overflow-wrap:anywhere">${esc((location.host + location.pathname).replace(/index\.html$/, ""))}</span> and enter the code.`}</p>`
-          : p === "form" ? `<h1>${esc(S.title)}</h1><p class="big">${DEMO ? "Phones already in class move here by themselves. Others use the code." : `Your phone should show this now. If not, go to <span class="mono" style="overflow-wrap:anywhere">${esc((location.host + location.pathname).replace(/index\.html$/, ""))}</span> and enter the code.`}</p><ol class="txt">${Object.keys(S.form).sort((x, y) => x.slice(1) - y.slice(1)).map(i => `<li>${md(S.form[i].prompt)}</li>`).join("")}</ol>`
-          : p === "ended" ? `<h1>${S.form ? "Exit ticket closed" : "Quiz finished"}</h1><p class="big">Thanks, everyone.</p>`
-          : `<span class="soft">Question ${S.n} of ${S.total}</span>${show(S.q, { teacher: true, counts: p === "shown" || p === "revealed" ? S.counts : null, key: S.key })}${p === "shown" || p === "revealed" ? written(S.q, qAns()) : ""}`;
-        el.innerHTML = `<div class="live${DEMO ? "" : " real"}${p === "lobby" || p === "form" ? " wait" : ""}"><div class="stackv">${body}<div class="row" style="margin-top:8px"><button class="go" data-act="next">${label}</button>
-          ${p === "open" && S.endsAt ? '<button data-act="more">Add 30 seconds</button>' : ""}${p === "closed" || p === "shown" ? '<button data-act="again">Vote again</button>' : ""}${p === "revealed" && S.n < S.total ? '<button data-act="end">Finish early</button>' : ""}<button class="quiet" data-act="home">Activities</button></div>
-          ${p === "ended" && S.form && !S.next ? '<div><button data-act="reform">Reopen exit ticket</button></div>' : ""}${S.q && is(S.q, "text", "para", "cloud") && p === "closed" ? '<p class="soft">The next step puts the written answers on this screen, without names.</p>' : ""}</div>
-          <aside class="stackv"><div><span class="soft">Session code</span><div class="code5">${esc(T.code)}</div></div>${qr}${p === "open" && S.endsAt ? `<div class="clock" data-ends="${S.endsAt}"></div>` : ""}<div><span class="clock" data-n></span></div>${p === "ended" ? "" : `<div data-swap><button class="quiet" data-act="swap" style="padding:0">Student changed phones?</button></div>`}</aside></div>`;
+        const url0 = esc((location.host + location.pathname).replace(/index\.html$/, "")), full = p === "lobby" || p === "form" || p === "ended";
+        const btns = `<button class="go" data-act="next">${label}</button>${p === "open" && S.endsAt ? '<button data-act="more">Add 30 seconds</button>' : ""}${p === "closed" || p === "shown" ? '<button data-act="again">Vote again</button>' : ""}${p === "revealed" && S.n < S.total ? '<button data-act="end">Finish early</button>' : ""}${p === "ended" && S.form && !S.next ? '<button data-act="reform">Reopen exit ticket</button>' : ""}<button class="quiet" data-act="home">Activities</button>`;
+        const swap = p === "ended" ? "" : '<div data-swap><button class="quiet" data-act="swap" style="padding:0;min-height:32px;font-size:15px">Student changed phones?</button></div>';
+        const sub = p === "ended" ? "Thanks, everyone." : DEMO ? (p === "form" ? "Phones already in class move here by themselves. Others use the code." : "Students scan a QR code or type the session code to join.") : p === "form" ? `Your phone should show this now. If not, go to ${url0} and enter the code.` : `Go to ${url0} and enter the code.`;
+        el.innerHTML = full ? `<div class="stage"><div class="sky full">${brandRow(32)}<div><h1>${p === "ended" ? (S.form ? "Exit ticket closed" : "Quiz finished") : esc(S.title)}</h1><p class="sub">${sub}</p></div>
+          <div class="foot">${p === "ended" ? "" : `<div>Session code<div class="code5">${esc(T.code)}</div></div>`}<div><span data-n></span>${swap}</div><div class="end"><div class="row">${btns}</div>${p === "ended" ? "" : qr}</div></div></div></div>`
+          : `<div class="stage split"><div class="sheet2"><div class="sky side"><div><span>Question ${S.n} of ${S.total}</span><h1 class="${fit(S.q.prompt)}">${md(S.q.prompt)}</h1></div><div class="foot">${p === "open" && S.endsAt ? `<div class="clock" data-ends="${S.endsAt}"></div>` : ""}<span data-n></span><span>Code ${esc(T.code)}</span>${swap}</div></div>
+          <div class="pane"><div class="stackv" style="gap:28px">${show(S.q, { bare: true, teacher: true, counts: p === "shown" || p === "revealed" ? S.counts : null, key: S.key })}${p === "shown" || p === "revealed" ? written(S.q, qAns()) : ""}</div>
+          <div class="stackv">${is(S.q, "text", "para", "cloud") && p === "closed" ? '<p class="soft">The next step puts the written answers on this screen, without names.</p>' : ""}<div class="row">${btns}</div></div></div></div></div>`;
       }
       const c = $("[data-n]", el); if (c) c.textContent = p === "lobby" ? `${joined} joined` : p === "ended" && !S.form ? `${joined} took part` : `${n} of ${joined} ${S.form ? "submitted" : "answered"}`;
     });
@@ -378,9 +381,9 @@ function demo(saved) {
   $("#where").textContent = "Demo: 18 simulated students, nothing is saved";
   const db = localDb(saved.tree || {}), state = saved.state || { view: "home" }, N = 18; let phone, code = saved.code;
   if (!saved.tree) window.STARTER_QUIZZES.forEach((s, i) => db.tree.library = { ...db.tree.library, ["s" + i]: plain(s) });
-  app.innerHTML = `<div class="tabs"><button data-tab="teach" aria-pressed="true">Your screen</button><button data-tab="play" aria-pressed="false">A student’s phone</button></div><div class="demo" data-show="teach"><div id="teach"></div><div class="phone"><div id="play"></div></div></div>`;
+  app.innerHTML = `<div class="tabs"><button data-tab="teach" aria-pressed="true">Your screen</button><button data-tab="play" aria-pressed="false">A student’s phone</button></div><div class="demo" data-show="teach"><div id="teach"></div><div class="phone"><div id="play" class="student" style="height:100%"></div></div></div>`;
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { $(".demo").dataset.show = b.dataset.tab; app.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-  const idle = () => $("#play").innerHTML = `<div class="stackv"><h1>A student’s phone</h1><p>Press “Start in class” on the instructor screen, and this phone will join.</p></div>`;
+  const idle = () => $("#play").innerHTML = `<div class="ph sky">${brandRow(24)}<div class="mid"><h1>A student’s phone</h1><p>Press “Start in class” on your screen, and this phone will join.</p></div><p class="last"></p></div>`;
   if (!saved.tree) { const used = new Set(); db.tree.names = Array.from({ length: N + 1 }, (_, i) => ({ id: newId(used), name: i < N ? "Student " + String(i + 1).padStart(2, "0") : "You (the demo phone)" })); db.tree.roster = Object.fromEntries(db.tree.names.map(s => [s.id, true])); }
   const ID = i => db.tree.names[i]?.id || "SIM" + i, joinAs = (c, i, u) => { db.set(`claims/${c}/${ID(i)}`, u); return db.set(`players/${c}/${u}`, { id: ID(i), at: Date.now() }); };
   phone = student($("#play"), db, { uid: "you" }); idle();
@@ -388,8 +391,8 @@ function demo(saved) {
   const crowd = c => {
     let last = ""; const qs = db.tree.private[c].qs;
     for (let i = 1; i <= N; i++) setTimeout(() => db.tree.sessions?.[c] && joinAs(c, i - 1, "sim" + i), 300 + i * 90);
-    const some = L => L[Math.floor(Math.random() * L.length)], words = ["red tide", "loops", "nutrients", "python", "sampling", "missing data", "slicing", "lists", "blooms", "indexing"];
-    const lines2 = ["Check the field log for that week.", "See if the raw file has a sample date for it.", "I can now read a loop line by line.", "Slicing still confuses me.", "A zero is not always a real zero.", "Look at the quality flag column."];
+    const some = L => L[Math.floor(Math.random() * L.length)], words = ["rainfall", "loops", "rivers", "python", "sampling", "missing data", "slicing", "lists", "sensors", "indexing"];
+    const lines2 = ["Check the sensor log for that week.", "See if the raw file has a reading for it.", "I can now read a loop line by line.", "Slicing still confuses me.", "A zero is not always a real zero.", "Look at the quality flag column."];
     const sim = q => { const ok = Math.random() < .62, I = q.options?.length;
       return enc(q, is(q, "mc", "dd") ? (ok && scorable(q) ? q.a : Math.floor(Math.random() * I)) : is(q, "cb") ? (ok && q.a?.length ? [...q.a] : q.options.map((_, i) => i).filter(() => Math.random() < .4)) : is(q, "line") ? (ok ? q.a : Math.floor(Math.random() * (lines(q).length + 1)))
         : is(q, "num") ? (ok ? q.a ?? 5 : some([30, 20, 0])) : is(q, "text") ? (ok && q.a?.length ? q.a[0] : some(["not sure", "count"])) : is(q, "para") ? some(lines2) : is(q, "cloud") ? [some(words), some(words.slice(0, 4))].slice(0, q.max) : is(q, "scale", "rating") ? some(steps01(q).slice(1)) : is(q, "grid") ? q.rows.map(() => Math.floor(Math.random() * q.cols.length)) : is(q, "cbgrid") ? q.rows.map(() => q.cols.map((_, j) => j).filter(() => Math.random() < .5)) : is(q, "date") ? some(["2018-08-01", "2018-08-13", "2021-07-10"]) : some(["09:00", "09:30", "14:00"])); };
@@ -414,11 +417,11 @@ async function real() {
   try { db = await fireDb(); } catch (e) { app.innerHTML = `<h1>Could not connect</h1><p>${esc(e.message)}</p><p>Check your connection and reload the page.</p>`; return; }
   clocks(db); addEventListener("hashchange", () => location.reload());
   if (location.hash !== "#teach") {
-    $("#where").innerHTML = '<a href="#teach">Instructor</a>'; app.classList.add("narrow"); return student(app, db);
+    document.body.classList.add("bare"); app.innerHTML = '<div class="student"></div>'; return student(app.firstChild, db);
   }
   const isT = async () => !db.anon && await db.get("teachers/" + db.uid).catch(() => null) === true;
   if (await isT()) return teacher(app, db);
-  app.classList.add("narrow");
+  app.classList.add("signin");
   app.innerHTML = `<form class="stackv"><h1>Instructor sign-in</h1><label for="t-e">Email<input id="t-e" type="email" autocomplete="username" required></label><label for="t-p">Password<input id="t-p" type="password" autocomplete="current-password" required></label><p role="alert"></p><button class="go">Sign in</button></form>`;
   $("form").onsubmit = async e => {
     e.preventDefault(); const say = $("[role=alert]", app); say.textContent = "";
