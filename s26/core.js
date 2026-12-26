@@ -6,8 +6,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 const plain = o => JSON.parse(JSON.stringify(o));
 const LET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", app = $("#app");
-const brand = CFG.appName || "TideCheck";
-$("#brand").textContent = brand;
+const brand = CFG.appName || "Meridian";
+const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="17" cy="17" r="15.5"/><ellipse cx="17" cy="17" rx="9.5" ry="15.5"/><ellipse cx="17" cy="17" rx="3.4" ry="15.5"/></svg>`;
+const TICK = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Correct"><path d="M4 10.5l4 4 8-9"/></svg>';
+const brandRow = n => `<div class="brand">${LOGO(n)}<span>${esc(brand)}</span></div>`;
+/* Long questions get smaller type */
+const fit = s => String(s).length > 105 ? "s" : String(s).length > 52 ? "m" : "";
+$("#brand").innerHTML = `${LOGO(28)}<span>${esc(brand)}</span>`; document.title = brand;
 let toastT; const toast = m => { const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 4500); };
 const oops = e => { console.error(e); toast(/permission/i.test(String(e && (e.code || e.message))) ? "Not saved: the database refused it. The question may have closed." : "Not saved: " + (e && e.message || e)); };
 const store = { get(k) { try { return localStorage.getItem("tc-" + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem("tc-" + k, v); } catch {} } };
@@ -67,7 +72,7 @@ function parseCsv(t) {
 const cell = v => { let s = String(v ?? ""); if (typeof v === "string" && /^[=+\-@\t]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
 const toCsv = rows => rows.map(r => r.map(cell).join(",")).join("\r\n");
 const CANVAS = ["Student", "ID", "SIS User ID", "SIS Login ID", "Section"];
-/* Reads a Canvas gradebook export, a TideCheck class list, or one name per line. Returns [{name, id?, canvas?}] */
+/* Reads a Canvas gradebook export, a Meridian class list, or one name per line. Returns [{name, id?, canvas?}] */
 function readList(text) {
   const rows = parseCsv(text), h = (rows[0] || []).map(s => s.trim());
   if (h.includes("Class ID") && h.includes("Name")) {
@@ -170,18 +175,19 @@ function field(q, v, live) {
 /* Read-only view. o: {counts, key, mine, teacher} */
 function show(q, o = {}) {
   const c = o.counts, k = o.key, mine = o.mine, pct = n => c && c.n ? Math.round(100 * n / c.n) : 0;
-  const bar = (letter, text, n, ok, my) => `<div class="opt${my ? " pick" : ""}${ok ? " right" : ""}">${n != null ? `<span class="fill" style="width:${pct(n)}%"></span>` : ""}<b class="l">${esc(letter)}</b><span>${esc(text)}${ok ? " <b>(correct)</b>" : ""}</span><span class="mono">${n != null ? n + " · " + pct(n) + "%" : ""}</span></div>`;
+  const bar = (letter, text, n, ok) => `<div class="bar${ok ? " right" : ""}"><span class="l">${esc(letter)}</span><span class="t">${esc(text)}${ok ? TICK : ""}</span><span class="n">${n != null ? `${n}<small>${pct(n)}%</small>` : ""}</span>${n != null ? `<span class="tr"><i style="width:${pct(n)}%"></i></span>` : ""}</div>`;
+  const box = c ? "bars" : "bars plain";
   const has = i => Array.isArray(mine) ? mine.includes(i) : mine === i, good = i => !!k && (Array.isArray(k.a) ? k.a.includes(i) : k.a === i), N = i => c && c.b ? (c.b.find(x => x.v === i) || { n: 0 }).n : null;
-  let h = title(q) + source(q, { mine, key: k });
-  if (is(q, "mc", "cb", "dd")) h += `<div class="opts">${q.options.map((t, i) => bar(LET[i], t, N(i), good(i), has(i))).join("")}${q.other ? bar("…", "Other", c ? c.o || 0 : null) : ""}</div>`;
-  else if (is(q, "line") && !c) h += `<div class="opts">${bar("–", "No error", null, good(0), mine === 0)}</div>`;
-  else if (is(q, "scale", "rating")) h += c ? `<p class="verdict">Average ${c.mean ?? 0}${is(q, "rating") ? " ★" : ""}</p><div class="opts">${steps01(q).map(i => bar(i, is(q, "rating") ? "★".repeat(i) : i === steps01(q)[0] ? q.low || "" : i === steps01(q).at(-1) ? q.high || "" : "", N(i), false, mine === i)).join("")}</div>` : `<div class="steps">${steps01(q).map(i => `<span>${is(q, "rating") ? "★" : i}</span>`).join("")}</div>${is(q, "rating") ? "" : `<div class="row soft" style="justify-content:space-between"><span>${esc(q.low)}</span><span>${esc(q.high)}</span></div>`}`;
-  else if (is(q, "grid", "cbgrid")) h += `<div class="scroll"><table><thead><tr><th></th>${q.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${q.rows.map((r, i) => `<tr><td><b>${esc(r)}</b></td>${q.cols.map((x, j) => { const n = c && c.m ? c.m[i]?.[j] || 0 : null; return `<td${n != null ? ` style="background:color-mix(in srgb,var(--seafill) ${pct(n)}%,transparent)"` : ""}>${n != null ? `${n} · ${pct(n)}%` : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
-  else if (is(q, "cloud") && c) { const top = Math.max(1, ...(c.w || []).map(w => w.n)); h += `<div class="cloud">${[...(c.w || [])].sort((x, y) => (x.t.length * 7 + x.t.charCodeAt(0)) % 11 - (y.t.length * 7 + y.t.charCodeAt(0)) % 11).map(w => `<${o.teacher ? `button type="button" data-act="hideword" data-w="${esc(w.t)}" title="Hide this word"` : "span"} style="font-size:${Math.round(18 + 42 * (top > 1 ? (w.n - 1) / (top - 1) : .3))}px;color:var(--${["tide2", "sea", "ink"][(w.t.length + w.n) % 3]})">${esc(w.t)}</${o.teacher ? "button" : "span"}>`).join("") || "<p>No words yet.</p>"}</div>${o.teacher && c.w?.length ? '<p class="soft">Tap a word to hide it.</p>' : ""}`; }
-  else if (c && c.b) h += `<div class="opts">${c.b.map(x => bar(is(q, "line") ? x.v || "–" : "#", is(q, "line") ? (x.v ? "Line " + x.v : "No error") : x.v, x.n, right({ ...q, ...k }, x.v) && !!k, mine === x.v)).join("") || "<p>No answers yet.</p>"}</div>`;
+  let h = (o.bare ? "" : title(q)) + source(q, { mine, key: k });
+  if (is(q, "mc", "cb", "dd")) h += `<div class="${box}">${q.options.map((t, i) => bar(LET[i], t, N(i), good(i), has(i))).join("")}${q.other ? bar("…", "Other", c ? c.o || 0 : null) : ""}</div>`;
+  else if (is(q, "line") && !c) h += `<div class="${box}">${bar("–", "No error", null, good(0), mine === 0)}</div>`;
+  else if (is(q, "scale", "rating")) h += c ? `<p class="verdict">Average ${c.mean ?? 0}${is(q, "rating") ? " ★" : ""}</p><div class="${box}">${steps01(q).map(i => bar(i, is(q, "rating") ? "★".repeat(i) : i === steps01(q)[0] ? q.low || "" : i === steps01(q).at(-1) ? q.high || "" : "", N(i), false, mine === i)).join("")}</div>` : `<div class="steps">${steps01(q).map(i => `<span>${is(q, "rating") ? "★" : i}</span>`).join("")}</div>${is(q, "rating") ? "" : `<div class="row soft" style="justify-content:space-between"><span>${esc(q.low)}</span><span>${esc(q.high)}</span></div>`}`;
+  else if (is(q, "grid", "cbgrid")) h += `<div class="scroll"><table><thead><tr><th></th>${q.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${q.rows.map((r, i) => `<tr><td><b>${esc(r)}</b></td>${q.cols.map((x, j) => { const n = c && c.m ? c.m[i]?.[j] || 0 : null; return `<td${n != null ? ` style="background:color-mix(in srgb,var(--haze) ${pct(n)}%,transparent)"` : ""}>${n != null ? `${n} · ${pct(n)}%` : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  else if (is(q, "cloud") && c) { const top = Math.max(1, ...(c.w || []).map(w => w.n)); h += `<div class="cloud">${[...(c.w || [])].sort((x, y) => (x.t.length * 7 + x.t.charCodeAt(0)) % 11 - (y.t.length * 7 + y.t.charCodeAt(0)) % 11).map(w => `<${o.teacher ? `button type="button" data-act="hideword" data-w="${esc(w.t)}" title="Hide this word"` : "span"} style="font-size:${Math.round(18 + 42 * (top > 1 ? (w.n - 1) / (top - 1) : .3))}px;color:var(--${["deep", "amber", "ink"][(w.t.length + w.n) % 3]})">${esc(w.t)}</${o.teacher ? "button" : "span"}>`).join("") || "<p>No words yet.</p>"}</div>${o.teacher && c.w?.length ? '<p class="soft">Tap a word to hide it.</p>' : ""}`; }
+  else if (c && c.b) h += `<div class="${box}">${c.b.map(x => bar(is(q, "line") ? x.v || "–" : "#", is(q, "line") ? (x.v ? "Line " + x.v : "No error") : x.v, x.n, right({ ...q, ...k }, x.v) && !!k, mine === x.v)).join("") || "<p>No answers yet.</p>"}</div>`;
   else if (c && c.ok != null) h += `<p class="verdict">${c.ok} of ${c.n} matched the answer</p>`;
   else if (!c && o.teacher) h += '<p class="soft">Type your answer on your phone or computer.</p>';
-  if (k && (k.why || scorable({ ...q, a: k.a }))) h += `<div class="note stackv" style="gap:6px">${scorable({ ...q, a: k.a }) ? `<p><b>Answer: ${esc(answerText({ ...q, a: k.a, tol: k.tol }))}</b></p>` : ""}${k.why ? `<p>${md(k.why)}</p>` : ""}</div>`;
+  if (k && (k.why || scorable({ ...q, a: k.a }))) h += `<div class="note stackv" style="gap:4px">${scorable({ ...q, a: k.a }) ? `<p><b>Answer: ${esc(answerText({ ...q, a: k.a, tol: k.tol }))}</b></p>` : ""}${k.why ? `<p>${md(k.why)}</p>` : ""}</div>`;
   return h;
 }
 /* Written answers, for the instructor only */
