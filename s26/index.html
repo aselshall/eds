@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TideCheck class quiz</title>
+<meta name="claude:search" content="A live classroom quiz and polling tool, similar to a clicker app. An instructor opens questions on a projector and students answer from phones: multiple choice, checkboxes, short text, word cloud, scales, grids, or tap the line of code with the error. Also runs exit tickets, and keeps a class list with IDs, responses by class and a gradebook. White with a brick red header.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1717);--ink:light-dark(#10201f,#eaf3f1);--soft:light-dark(#50605e,#a6b8b5);--line:light-dark(#cfd9d6,#2c3f3d);--tide:#a8261c;--sea:light-dark(#0b5c63,#63cdd2);--seafill:light-dark(#d5ecec,#123f43);--sun:#ffc83d;--card:light-dark(#fff,#142322);--tide2:light-dark(#a8261c,#ff9185);--bad:light-dark(#a8261c,#ff9185)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.08;font-weight:800;text-wrap:balance}h2{font-size:22px;line-height:1.2}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:46px;padding:8px 18px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;cursor:pointer}
+button.go{background:var(--tide);border-color:var(--tide);color:#fff}button.quiet{border-color:transparent;background:none;text-decoration:underline;padding-inline:8px}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,textarea,select{width:100%;min-height:46px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-size:17px}
+label{display:grid;gap:4px;font-weight:700}label small,.soft{color:var(--soft);font-weight:400}small{font-size:14px}
+.scroll{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stackv{display:grid;gap:16px;align-content:start}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--tide);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.top b{font-size:20px;font-weight:800}.top a{color:#fff}
+#net{background:var(--sun);color:#10201f;padding:6px 20px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;max-width:90vw;z-index:9}
+</style>
+<header class="top"><b id="brand">TideCheck</b><span id="where"></span></header>
+<div id="net" role="status" hidden>Connection lost. Reconnecting…</div>
+<style>
+.wrap{max-width:1240px;margin:auto;padding:24px 20px 60px}.narrow{max-width:460px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;align-items:start}
+.phone{border:10px solid #10201f;border-radius:34px;padding:18px 16px;min-height:600px;background:var(--bg);position:sticky;top:16px}
+.tabs{display:none}
+@media(max-width:920px){.demo{display:block}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.demo[data-show=teach] .phone,.demo[data-show=play] #teach{display:none}.phone{border-width:0;padding:0;border-radius:0;position:static}}
+.live{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px;align-items:start}
+@media(max-width:1150px){.live{grid-template-columns:minmax(0,1fr)}.live aside{order:-1}}
+.code5{font-size:44px;line-height:1;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.qr svg{width:170px;height:170px;background:#fff;display:block}
+.big{font-size:clamp(22px,2.6vw,32px);line-height:1.25;font-weight:700}
+.clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+pre.src{margin:0;background:#10201f;color:#eaf3f1;border-radius:12px;padding:10px 0;font-size:16px;line-height:1.7;overflow-x:auto}
+.src span,.src button{display:block;width:max-content;min-width:100%;padding:2px 16px 2px 0;white-space:pre;text-align:left;border:0;border-radius:0;background:none;color:inherit;font-weight:400;min-height:0}
+.src button{min-height:44px}.src i{display:inline-block;width:3em;text-align:right;padding-right:1em;color:#9db3b0;font-style:normal}
+.src .pick{background:var(--sun);color:#10201f}.src .pick i,.src .right i{color:#10201f}.src .right{background:#8fe0d0;color:#10201f}
+.opts{display:grid;gap:10px}.opt{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:10px;position:relative;overflow:hidden;font-weight:500;background:var(--card)}
+.opt>*{position:relative}.opt .fill{position:absolute;inset:0 auto 0 0;background:var(--seafill)}.opt b.l{font-weight:800}
+.opt.pick{border-color:var(--ink);background:var(--sun);color:#10201f}.opt.right{border-color:var(--sea);border-width:3px}
+.note{border-top:3px solid var(--sea);padding-top:10px}.verdict{font-size:26px;font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.set{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.qed{border-top:3px solid var(--ink);padding-top:14px;display:grid;gap:12px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#play .big,.narrow .big{font-size:20px}#play .src,.narrow .src{font-size:14px}#play .src i,.narrow .src i{width:2.2em;padding-right:.8em}@media(max-width:600px){pre.src{font-size:14px}.src i{width:2.2em;padding-right:.8em}}@media(min-width:1300px){.live>div>.src{font-size:20px}.live .opt{font-size:20px}}
+@media(min-width:1150px){.real.wait{grid-template-columns:minmax(0,1fr) 420px}.real.wait .code5{font-size:104px}.real.wait .qr svg{width:380px;height:380px}.real.wait .big{font-size:36px}}
+.slips{display:none}@media print{.noprint,.top,#net,#toast{display:none!important}.slips{display:grid;grid-template-columns:1fr 1fr}.slips div{border:1px dashed #555;padding:14px;break-inside:avoid;font-size:14px;overflow-wrap:anywhere}body{background:#fff;color:#000}}
+.steps{display:flex;gap:6px;flex-wrap:wrap}.steps>*{flex:1 1 40px;min-height:52px;padding:4px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;font-size:22px;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.steps .pick,.chips .pick{background:var(--sun);color:#10201f;border-color:var(--ink)}
+.cloud{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;align-items:center;padding:18px 0;line-height:1.15;font-weight:800}.cloud button{border:0;background:none;padding:0;min-height:44px;font-weight:800;line-height:1.15}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}table.ans td{white-space:normal;min-width:90px;max-width:340px;vertical-align:top}ol.txt{margin:0;padding-left:24px}
+div.opt.pick{background:var(--card);color:inherit}
+ul.txt{margin:0;padding-left:20px}
+</style>
+<main id="app" class="wrap"></main>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script src="config.js"></script>
+<script src="quizzes.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body></html>
