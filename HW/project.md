@@ -1,10 +1,10 @@
-# [EGN 4930 / EGN 5932C Environmental Data Science](https://aselshall.github.io/eds)  - [Term Project](https://aselshall.github.io/eds/HW/project)
+# [CGN 4404 / CGN 5716 Environmental Data Science](https://aselshall.github.io/eds)  - [Term Project](https://aselshall.github.io/eds/HW/project)
 
 ## 1. Project Assignment 
 
 ### 1.1 Project Description
 
-You are expected to conduct a project using Python on a water or environmental issue of your choice. You should develop a research question or problem statement that guides your analysis. You need to use Python and its various libraries to process, analyze, and visualize data to answer your research question or solve an industry-or community-oriented problem. Graduate students may work individually or in group of up to four. Undergraduate students need to work in a group of three to five. Throughout the project, you will have the opportunity to apply and deepen your skills in data analysis and visualization, critical thinking, and independent learning, in alignment with the project objectives.
+You are expected to conduct a project using Python on a water or environmental issue of your choice. You should develop a research question or problem statement that guides your analysis. You need to use Python and its various libraries to process, analyze, and visualize data to answer your research question or solve an industry-or community-oriented problem. Graduate students work individually. Undergraduate students work in a group of up to five. Throughout the project, you will have the opportunity to apply and deepen your skills in data analysis and visualization, critical thinking, and independent learning, in alignment with the project objectives.
 
 ### 1.2 Project Objectives
 
@@ -22,7 +22,7 @@ Your project should demonstrate your ability to perform the following tasks.
 
 ### 1.3 Schedule and Assessment
 
-To ensure the project is feasible, schedule a meeting with the instructor to discuss your proposed project and obtain approval. Meetings are typically around 15 minutes, but may be extended as needed. You need to obtain approval before you submit your project abstract. You need to schedule a meeting with the instructor during office hours on Tuesday and Thursday, after the class, or schedule an appointment by email.
+To ensure the project is feasible, schedule a meeting with the instructor to discuss your proposed project and obtain approval. Meetings are typically around 15 minutes, but may be extended as needed. You need to obtain approval before you submit your project abstract. You need to schedule a meeting with the instructor during office hours on Tuesday, after the class, or schedule an appointment by email.
 
 The project will be graded according to the following schedule:
 - **Project Summary (10%)** : Two-page summary outlining the proposed research question or industry-oriented problem, method, plan for implementation, and expected outcomes

@@ -1,7 +1,7 @@
 # [Study Guide for Final Exam](https://aselshall.github.io/eds/exam/study_guide)
 
-**Exam Date:** Tuesday, April 28  
-**Exam Time:** 03:00pm - 04:00pm  
+**Exam Date:** Tuesday, April 27, 2027  
+**Exam Time:** 03:00pm - 04:00pm (scheduled slot: 03:00pm - 05:15pm)  
 **Location:** Holmes Engineering 439  
 
 As we approach the final exam, I encourage you to diligently prepare for the exam. Here are some important details regarding the exam:
