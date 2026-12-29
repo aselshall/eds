@@ -23,7 +23,7 @@ Assistant Professor
 Department of Bioengineering, Civil Engineering, and Environmental Engineering  
 U.A. Whitaker College of Engineering Joint Appointment with The Water School  
 Office: Holmes Hall 423 (inside 416)  
-Research Website: [https://aelshall.weebly.com](https://aelshall.weebly.com/)  
+Research Website: [https://aselshall.github.io](https://aselshall.github.io/)  
 Office Hours:
 - Tuesday and Thursday: 2:00 PM – 4:00 PM 
 - By appointment using this [link](https://outlook.office.com/bookwithme/user/0ef6bb499a744b9baf3c2c5ba2e9bce0@fgcu.edu?anonymous&ismsaljsauthenabled&ep=plink)
