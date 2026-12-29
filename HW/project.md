@@ -39,7 +39,7 @@ The project will be graded according to the following schedule:
   - Appendix (if needed)
 - **Project Presentation (20%)** : In-class or Eagle X presentation of your project
   - For in-class presentation, plan for 10 minute minute presentation that includes two minutes for questions and transition.
-  - You have the option to present at [Eagle X](https://www.fgcu.edu/eaglex/) on Apr 22 morning for extra credit.
+  - You have the option to present at [Eagle X](https://www.fgcu.edu/eaglex/) on Friday, Apr 23, 2027 (8:00 AM - 1:30 PM) for extra credit.
   - Winning an Eagle X Research Award guarantees an “A” grade (provided that you get a passing grade of 50% in the final). 
 - **Peer Assessment (5%)** : Evaluation of your contribution and your team members' contributions, if applicable, is required following [these instructions](https://aselshall.github.io/eds/HW/peer)
 - **Critical Thinking Badge (5%)**: To earn the Critical Thinking Badge, you must demonstrate advanced critical thinking in your use of AI tools. This means engaging in a critical human–AI collaboration, and not using AI as a shortcut, but as a partner for inquiry, analysis, and reflection. Your application for this badge includes s completed Critical Self-Assessment Rubric of Human–AI Collaboration and a Reflective Essay (300–500 words) as described [below](https://aselshall.github.io/eds/HW/project#25-critical-thinking-badge-5).
