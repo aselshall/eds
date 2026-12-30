@@ -79,15 +79,15 @@ By the end of this course, you will be able to:
 | 5    | 9      | 9-Feb     | Python programming 4 - Modules                      |                            |
 |      | 10     | 11-Feb    | Pandas 1 - Pandas for programmable spreadsheet      | [HW2 Programming](https://aselshall.github.io/edsbook/Chapters/3.%20Python%20Programming/HW2.html) |
 | 6    | 11     | 16-Feb    | Pandas 2 - Filtering by keyword and dataFrame index |                            |
-|      | 12     | 18-Feb    | Pandas 3 - Descriptive statistics and slicing       |                            |
+|      | 12     | 18-Feb    | Pandas 3 - Descriptive statistics and slicing       || [Project summary](https://aselshall.github.io/eds/HW/project#13-schedule-and-assessment) |
 | 7    | 13     | 23-Feb    | Pandas 4 - Dicing and datetime column subsetting    |                            |
 |      | 14     | 25-Feb    | Pandas 5 - Quick plots and save & load dataFrame    | [HW3 Pandas](https://aselshall.github.io/edsbook/Chapters/4.%20Pandas%20for%20Tabular%20Data/HW3.html) |
 | 8    |        | 2-Mar     | Spring Break                                        |                            |
 |      |        | 4-Mar     | Spring Break                                        |                            |
 | 9    | 15     | 9-Mar     | Data science workflow                               |                            |
-|      | 16     | 11-Mar    | NumPy for scientific computing 1                    | [Project summary](https://aselshall.github.io/eds/HW/project#13-schedule-and-assessment) |
+|      | 16     | 11-Mar    | NumPy for scientific computing 1                    |                            |
 | 10   | 17     | 16-Mar    | NumPy for scientific computing 2                    |                            |
-|      | 18     | 18-Mar    | NumPy for scientific computing 3                    |                            |
+|      | 18     | 18-Mar    | NumPy for scientific computing 3                    || [Interim report](https://aselshall.github.io/eds/HW/project#13-schedule-and-assessment) |
 | 11   | 19     | 23-Mar    | Matplotlib for data visualization 1                 |                            |
 |      | 20     | 25-Mar    | Matplotlib for data visualization 2                 |                            |
 | 12   | 21     | 30-Mar    | Matplotlib for data visualization 3                 |                            |
@@ -227,7 +227,11 @@ A main learning objective is to immerse students in a project-based learning exp
 
 You have the option to count service learning hours while working on your term project. To qualify, your term project should address a direct or research need for a community partner that is not-for-profit. For detail check [term project](https://aselshall.github.io/eds/HW/project#3-service-learning-optional). 
    
-Check this [link](https://aselshall.github.io/eds/HW/sl-events) for service learning events. For graduating seniors, the last day to submit service learning hours is Friday, February 12, 2027.
+Check this [link](https://aselshall.github.io/eds/HW/sl-events) for service learning events including:
+   - [Service-Learning Fair](https://getinvolved.fgcu.edu/event/12948552): Tuesday, January 19, 2027 (10am-2pm, Cohen Ballroom)
+   - [Soaring with Service](https://getinvolved.fgcu.edu/event/12994241): Tuesday, February 2, 2027 (11am-1pm, Library Lawn)
+   - [Community Engagement Day (part of Eagle X)](https://www.fgcu.edu/eaglex/): Friday, April 23, 2027
+   - For Graduating Seniors: Last day to submit service learning hours: Friday, February 12, 2027
 
 ## Policy for Academic Integrity Violations 
 - Academic dishonesty in assignments, projects, or exams will result in a grade of zero for that submission, and will be strictly addressed in line with [FGCU policies and procedures](https://fgcucdn.fgcu.edu/studentlife/studentconduct/files/academic_integrity_flowchart_2019.pdf).

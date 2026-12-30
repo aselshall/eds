@@ -25,8 +25,8 @@ Your project should demonstrate your ability to perform the following tasks.
 To ensure the project is feasible, schedule a meeting with the instructor to discuss your proposed project and obtain approval. Meetings are typically around 15 minutes, but may be extended as needed. You need to obtain approval before you submit your project abstract. You need to schedule a meeting with the instructor during office hours on Tuesday, after the class, or schedule an appointment by email.
 
 The project will be graded according to the following schedule:
-- **Project Summary (10%)** : Two-page summary outlining the proposed research question or industry-oriented problem, method, plan for implementation, and expected outcomes
-- **Interim Report (10%)** : Progress report detailing the work done so far, preliminary results, and any challenges encountered
+- **Project Summary (10%)** - due Thursday, February 18, 2027: Two-page summary outlining the proposed research question or industry-oriented problem, method, plan for implementation, and expected outcomes
+- **Interim Report (10%)** - due Thursday, March 18, 2027: Progress report detailing the work done so far, preliminary results, and any challenges encountered
 - **Final Report (50%)** : Comprehensive report detailing your method, analysis, results, and conclusions with the following outline
   - Cover page (with specific and informative project title)
   - Abstract (less than 200 words)
@@ -44,7 +44,7 @@ The project will be graded according to the following schedule:
 - **Peer Assessment (5%)** : Evaluation of your contribution and your team members' contributions, if applicable, is required following [these instructions](https://aselshall.github.io/eds/HW/peer)
 - **Critical Thinking Badge (5%)**: To earn the Critical Thinking Badge, you must demonstrate advanced critical thinking in your use of AI tools. This means engaging in a critical human–AI collaboration, and not using AI as a shortcut, but as a partner for inquiry, analysis, and reflection. Your application for this badge includes s completed Critical Self-Assessment Rubric of Human–AI Collaboration and a Reflective Essay (300–500 words) as described [below](https://aselshall.github.io/eds/HW/project#25-critical-thinking-badge-5).
      
-The due dates of the above deliverables will be posted on Canvas.
+The due dates of the other deliverables will be posted on Canvas.
 
 ### 1.4 Support
 
