@@ -79,7 +79,7 @@ By the end of this course, you will be able to:
 | 5    | 9      | 9-Feb     | Python programming 4 - Modules                      |                            |
 |      | 10     | 11-Feb    | Pandas 1 - Pandas for programmable spreadsheet      | [HW2 Programming](https://aselshall.github.io/edsbook/Chapters/3.%20Python%20Programming/HW2.html) |
 | 6    | 11     | 16-Feb    | Pandas 2 - Filtering by keyword and dataFrame index |                            |
-|      | 12     | 18-Feb    | Pandas 3 - Descriptive statistics and slicing       || [Project summary](https://aselshall.github.io/eds/HW/project#13-schedule-and-assessment) |
+|      | 12     | 18-Feb    | Pandas 3 - Descriptive statistics and slicing       | [Project summary](https://aselshall.github.io/eds/HW/project#13-schedule-and-assessment) |
 | 7    | 13     | 23-Feb    | Pandas 4 - Dicing and datetime column subsetting    |                            |
 |      | 14     | 25-Feb    | Pandas 5 - Quick plots and save & load dataFrame    | [HW3 Pandas](https://aselshall.github.io/edsbook/Chapters/4.%20Pandas%20for%20Tabular%20Data/HW3.html) |
 | 8    |        | 2-Mar     | Spring Break                                        |                            |
@@ -87,7 +87,7 @@ By the end of this course, you will be able to:
 | 9    | 15     | 9-Mar     | Data science workflow                               |                            |
 |      | 16     | 11-Mar    | NumPy for scientific computing 1                    |                            |
 | 10   | 17     | 16-Mar    | NumPy for scientific computing 2                    |                            |
-|      | 18     | 18-Mar    | NumPy for scientific computing 3                    || [Interim report](https://aselshall.github.io/eds/HW/project#13-schedule-and-assessment) |
+|      | 18     | 18-Mar    | NumPy for scientific computing 3                    | [Interim report](https://aselshall.github.io/eds/HW/project#13-schedule-and-assessment) |
 | 11   | 19     | 23-Mar    | Matplotlib for data visualization 1                 |                            |
 |      | 20     | 25-Mar    | Matplotlib for data visualization 2                 |                            |
 | 12   | 21     | 30-Mar    | Matplotlib for data visualization 3                 |                            |
