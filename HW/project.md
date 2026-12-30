@@ -41,8 +41,7 @@ The project will be graded according to the following schedule:
   - For in-class presentation, plan for 10 minute minute presentation that includes two minutes for questions and transition.
   - You have the option to present at [Eagle X](https://www.fgcu.edu/eaglex/) on Friday, Apr 23, 2027 (8:00 AM - 1:30 PM) for extra credit.
   - Winning an Eagle X Research Award guarantees an “A” grade (provided that you get a passing grade of 50% in the final). 
-- **Peer Assessment (5%)** : Evaluation of your contribution and your team members' contributions, if applicable, is required following [these instructions](https://aselshall.github.io/eds/HW/peer)
-- **Critical Thinking Badge (5%)**: To earn the Critical Thinking Badge, you must demonstrate advanced critical thinking in your use of AI tools. This means engaging in a critical human–AI collaboration, and not using AI as a shortcut, but as a partner for inquiry, analysis, and reflection. Your application for this badge includes s completed Critical Self-Assessment Rubric of Human–AI Collaboration and a Reflective Essay (300–500 words) as described [below](https://aselshall.github.io/eds/HW/project#25-critical-thinking-badge-5).
+- **Peer Assessment (10%)** : Evaluation of your contribution and your team members' contributions, if applicable, is required following [these instructions](https://aselshall.github.io/eds/HW/peer)
      
 The due dates of the other deliverables will be posted on Canvas.
 
@@ -112,7 +111,7 @@ The rubrics serve as a general guide to understand the evaluation criteria and e
 
 *Note: Assign numerical values (5.0, 4.5, 4.0, 3.5, 3.0) to each level for calculating the overall score.*
 
-### 2.5 Peer-Assessment Rubric (5%)
+### 2.5 Peer-Assessment Rubric (10%)
 
 | Criterion | 5 Points | 4 Points | 3 Points | 2 Points | 1 Point |
 |:---|:---|:---|:---|:---|:---|
@@ -123,65 +122,6 @@ The rubrics serve as a general guide to understand the evaluation criteria and e
 | **Q5. Contribution to Project Tasks** | Consistently makes substantial and high-quality contributions to project tasks: Takes a proactive role in various aspects of the project | Generally contributes well to project tasks: May occasionally need more involvement or focus on specific areas | Contributes adequately to assigned tasks: May require more consistent effort or additional contributions in certain areas | Shows limited contribution to project tasks: Requires more active involvement and improvement in task completion | Lacks meaningful contribution to project tasks: Requires immediate attention to actively participate and contribute effectively |
   
 Check this [link](https://aselshall.github.io/eds/HW/peer) for peer-assessment criteria, form, and submission instructions.
-
-### 2.5 Critical-Thinking Badge (5%)
-
-#### 2.5.1 Tasks
-
-##### 1. Critical Self-Assessment Rubric:
-Individually (not as a group), use the Critical Self-Assessment Rubric of Human–AI Collaboration below to evaluate your own critical thinking process throughout the term project.  
-
-| Skill Area  | Skill Competency | Score without AI| Score with AI|
-| ------------| -----------------| --------------- |---------------|
-| 1. Sound Reasoning<br>*Ability to analyze issues, make decisions, and address problems.* | Clearly states the environmental problem and frames it within a guiding scientific or engineering context.  |              | |
-|       | Critically evaluates potential solutions (including those suggested by AI), weighing merits, tradeoffs, feasibility, and potential impacts.  |       | |
-|       | Constructs a coherent and persuasive argument for the chosen analytical path and conclusions, integrating diverse sources of evidence.  |            | |
-| 2. Research Ability & Information Literacy<br>*Ability to obtain, interpret, and use knowledge, facts, and data.*  | Gathers credible data from multiple reputable sources (e.g., USGS, NOAA, peer-reviewed articles).   |   | |
-|       | Treats AI as one source among many, not as an absolute authority. |   | |
-|       | Cross-references and validates AI information, identifying inaccuracies, hallucinations, or biases. |           | |
-|       | Synthesizes AI and non-AI sources into a comprehensive, novel analysis. |                        | |
-| 3. Critical AI Engagement & Stewardship<br>*Ability to strategically guide, evaluate, and take ownership of AI-assisted work.* | Practices effective prompt engineering to guide AI toward relevant, high-quality outputs.  |       | |
-|       | Iteratively interrogates and refines AI outputs, treating AI as a “sparring partner.” |                        | |
-|       | Critically evaluates AI-generated code/analysis for correctness, efficiency, and relevance.   |                  | |
-|        | Practices task stewardship: takes full responsibility for project integrity, originality, and conclusions, while acknowledging AI’s role and limitations. |         | |
-   
-*Score: Advanced (5), Competent (4), Developing (3), Limited (2) Not Demonstrated (1); For the definition of each level, please chkeck the [critical-thinking rubric](https://aselshall.github.io/eds/HW/critical-thinking)
-
-##### 2. Reflective Essay (*AI Not Permitted*)
-Individually (not as a group), based on your responses for the critical self-assessment rubric, write a 250–500-word essay reflecting on your critical thinking process and your collaboration with AI tools. 
-   
-To make your essay more relevant, imagine you are in a job interview. The search committee asks
-> We saw that you earned a Critical Thinking Badge in your Environmental Data Science course. Can you explain what that means?
-  
-Your essay should be the 5-minute answer you would give in that situation.
-In your essay:
-1. Reflect on what resonated most with you in the Critical Self-Assessment Rubric.
-2. Describe one or two specific instances in your project where you applied critical thinking. You need to provide specific examples from your Final Report to illustrate your answer
-3. Address one question related to human–AI collaboration. Here are some examples
-    -	AI as a sparring partner: Describe a specific instance where you used the AI as a “sparring partner” (i.e., someone with whom one continually argues or contends) rather than just an answer-generator. How did interrogating and refining its outputs lead you to a deeper or different conclusion than you started with? 
-    -	Human expertise and task stewardship: In your project, where did the AI’s contribution end and your unique human expertise begin? Discuss how you practiced “critical thinking” and “task stewardship” by taking final responsibility for the analysis and conclusions. 
-    -	Unique human expertise: As AI continues to advance, what do you believe is the most critical, uniquely human expertise for an engineer or scientist? How did this project shape your view on where humans can and must add on top of what AI can produce?
-
-Do not take this as a homework that you have to do, but as something fun for you to reflect on. 
-
-#### 2.5.2 Submission Instructions
-
-According to the [syllabus](https://aselshall.github.io/eds/#term-project), doube submission is required as follows.
-- **For Badging:**
-  - Upload your Critical Thinking Badge package to the [Transferable Skill Badges webpage- Critical Thinking](https://fgcu.formstack.com/forms/criticalthink) to demonstrate that they have applied the transferable skill.
-  - Critical Thinking Badge package must include
-      1. Your Reflective Essay: With your essay, include your responses to the Critical Self-Assessment Rubric (as an appendix to your eassy)
-      2. Badge Artifact 1: Final Project Report (the group report) 
-      3. Badge Artifcat 2: Pfd version of your Jupyter Notobke for Homework 3 where you used AI
-      4. Badge Artifcat 3: Pfd version of your Jupyter Notobke for Homework 4 where you used AI 
-  - To get the pdf version of your Jupyter Notebook, open the Notebook and print it as pdf from your browser 
-  - You do not need to complete the badging process for this course (e.g., badge interview); you only need to submit your badge application. 
-  - You can find more instructions [here](https://www.fgcu.edu/digitalbadges/files/stepbystepts.pdf) if needed. Note these instruction is for Oral Communication badge, but it the same for Critical Thinking badge
-  - For more information about badges for transferable skills : [Link](www.fgcu.edu/digitalbadges/transferable)
-- **For course credit:**
-  - Upload on Canvas the Badge submission confirmation
-  - Your reflective essay with the appendix (i.e., Critical Self-Assessment Rubric) 
-
 
 ## 3. Service learning (optional)
 You have the option to count service learning hours while working on your project. To qualify, your project should address a direct or research need for a community partner that is not for profit. Community partners could benefit from projects involving data analysis, predictive modeling, GIS-based spatial analysis, or workflow automation using Python libraries such as Pandas, Google Earth engine, GeeMap, and Scikit-learn. For example, one student conducted a [project on water quality analysis](https://github.com/diggz1286/Project) with the Sanibel-Captiva Conservation Foundation, while another automated workflows for Naples Botanical Garden. 
